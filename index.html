@@ -14,41 +14,138 @@
     <link
         href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Outfit:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Sansita+Swashed:wght@300..900&display=swap"
         rel="stylesheet">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
 
-        <style>
-            *{ 
-                font-family: "Outfit", sans-serif;
+    <style>
+        * {
+            font-family: "Outfit", sans-serif;
 
-            }
-        </style>
+        }
+    </style>
 </head>
 
-<body class="min-h-screen max-w-md bg-base-200 mx-auto">
-<div class="logo w-[250px] mx-auto pt-[210px]">
- <img src="assets/Logo-full.png" alt="">
-</div>
+<body class="min-h-screen max-w-md bg-base-200 border border-base-200 shadow-lg shadow-primary/20 mx-auto">
+    <header class="border-b-2 border-gray-300 sticky top-0 bg-base-200">
+        <section class="w-11/12 mx-auto py-3 flex justify-between items-center">
+            <div class="left flex gap-1">
+                <div class="logo w-[60px]">
+                    <img src="assets/logo.png" alt="">
+                </div>
+                <div class="balance-info">
+                    <h2 class="text-2xl font-bold">$ <span id="balance">45000</span></h2>
+                    <p class="text-neutral/50">Available Balance</p>
+                </div>
+            </div>
+            <div class="right">
+                <button class="btn btn-outline text-gray-800 border-gray-300 font-light"><a href="index.html"
+                        class="flex"><img src="assets/Frame.png" alt=""> Logout</a></button>
+                <!--i dont used icon because it is not free -->
+            </div>
+        </section>
+    </header>
+    <section class="w-11/12 mx-auto">
+        <h2 class="text-2xl font-bold pt-10 pb-[10px]">Welcome to Pay<span class="text-primary">oo</span></h2>
+        <p class="text-neutral/50">Enjoy easy and convenient financial services with us. Cashout charge is low and </p>
 
-<div class="form pt-[30px]">
+        <div class="buttons grid grid-cols-3 gap-3 pt-[30px]">
+            <button onclick="showOnly('add-money')" class="btn flex-col h-full py-4">
+                <img src="assets/opt-1.png" alt="">
+                <p>Add Money</p>
+            </button>
+            <button onclick="showOnly('cashout')" class="btn flex-col h-full py-4">
+                <img src="assets/opt-2.png" alt=""
+                ০>Cashout</p>
+            </button>
+            <button class="btn flex-col h-full py-4">
+                <img src="assets/opt-3.png" alt="">
+                <p>Transfer Money</p>
+            </button>
+            <button class="btn flex-col h-full py-4">
+                <img src="assets/opt-4.png" alt="">
+                <p>Get Bonus</p>
+            </button>
+            <button class="btn flex-col h-full py-4">
+                <img src="assets/opt-5.png" alt="">
+                <p>Pay Bill</p>
+            </button>
+            <button class="btn flex-col h-full py-4">
+                <img src="assets/opt-6.png" alt="">
+                <p>Transactions</p>
+            </button>
+        </div>
+    </section>
 
-    <div class="card bg-base-100 w-full max-w-sm shrink-0 mx-auto rounded-2xl ">
-      <div class="card-body">
-        <fieldset class="fieldset">
-          <label class="label font-bold text-neutral">Mobile Number</label>
-          <input id="input-number" maxlength="11" minlength="11" type="number" class="input rounded-full bg-base-200 " placeholder="Enter your 11 Digit Number " value="1234567890"/>
-          <br>
-          <label class="label  font-bold text-neutral ">4 Digit Pin</label>
-          <input id="input-pin" maxlength="4" minlength="4" type="password" class="input rounded-full  bg-base-200" placeholder="Password" />
-     
-          <button id="login-btn" class="btn btn-primary rounded-full mt-4">Login</button>
-        </fieldset>
-      </div>
-    </div>
-  </div>
-</div> 
+    <section id="add-money" class="w-11/12 mx-auto py-5">
+        <h2 class="text-xl font-bold mb-5">Add Money</h2>
 
-</div>
-<script src="script/login.js"></script>
+        <div class="form pt-[30px]">
+
+            <div class="card bg-base-100 w-full max-w-sm shrink-0 mx-auto rounded-2xl ">
+                <div class="card-body">
+                    <fieldset class="fieldset">
+                        <label class="label font-bold text-neutral">Select Bank</label>
+                        <select id="add-money-bank" class="select bg-base-200 rounded-full">
+                            <option disabled selected>Select Bank</option>
+
+                            <option value="Jomuna Bank">Jomuna Bank</option>
+                            <option value="Pubali Bank">Pubali Bank</option>
+                            <option value="Rupali Bank">Rupali Bank</option>
+                        </select>
+                        <br>
+                        <label class="label font-bold text-neutral">Bank Account Number</label>
+                        <input id="add-money-number" type="number" class="input rounded-full bg-base-200 "
+                            placeholder="Enter Bank 11 Digit Number" value="1234567890" />
+                        <br>
+                        <label class="label font-bold text-neutral">Amaount to add</label>
+                        <input id="add-money-amount" type="number" class="input rounded-full bg-base-200 "
+                            placeholder="Enter amount to add" value="1234567890" />
+                        <br>
+
+                        <label class="label  font-bold text-neutral ">4 Digit Pin</label>
+                        <input id="add-money-pin" maxlength="4" minlength="4" type="password"
+                            class="input rounded-full  bg-base-200" placeholder="Password" />
+
+                        <button id="add-money-btn" class="btn btn-primary rounded-full mt-4">Add Money</button>
+                    </fieldset>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="cashout" class="w-11/12 mx-auto py-5">
+        <h2 class="text-xl font-bold mb-5">Cashout</h2>
+        <div class="form pt-[30px]">
+
+            <div class="card bg-base-100 w-full max-w-sm shrink-0 mx-auto rounded-2xl ">
+                <div class="card-body">
+                    <fieldset class="fieldset">
+                        <label class="label font-bold text-neutral">Agent Number</label>
+                        <input id="cashout-number" maxlength="11" minlength="11" type="number"
+                            class="input rounded-full bg-base-200 " placeholder="Enter your 11 Digit Agent Number "
+                            value="1234567890" />
+                        <br>
+                        <label class="label font-bold text-neutral">Amount</label>
+                        <input id="cashout-amount" type="number" class="input rounded-full bg-base-200 "
+                            placeholder="Enter Amount for Withdrow" value="1000" />
+                        <br>
+
+                        <label class="label  font-bold text-neutral ">4 Digit Pin</label>
+                        <input id="cashout-pin" maxlength="4" minlength="4" type="password"
+                            class="input rounded-full  bg-base-200" placeholder="Password" />
+
+                        <button id="cashout-btn" class="btn btn-primary rounded-full mt-4">Withdrow</button>
+                    </fieldset>
+                </div>
+
+            </div>
+        </div>
+        </div>
+    </section>
+    <script src="script/add-money.js"></script>
+    <script src="script/cashout.js"></script>
+    <script src="script/machine.js"></script>
 </body>
 
 </html>
