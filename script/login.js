@@ -11,7 +11,7 @@ document.getElementById("login-btn").addEventListener("click", function() {
     //matching the contact number and pin with the stored values
     if (contactNumber== 1234567890 && pin== 1234) {
         alert("Login successful")
-        window.location.href = "home.html"
+        window.location.href = "index.html"
     }
     else{
         alert("Invalid contact number or pin")
